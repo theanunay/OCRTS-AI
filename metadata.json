@@ -1,0 +1,5 @@
+{
+  "name": "OCRTS - Crime Reporting System",
+  "description": "A full-stack Online Crime Reporting and Tracking System using React, Firebase, and Gemini AI for automated complaint analysis.",
+  "requestFramePermissions": []
+}
