@@ -1,5 +1,6 @@
+
 import React from 'react';
-import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
+import * as ReactRouterDOM from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { Layout } from './components/Layout';
 import { Home } from './pages/Home';
@@ -17,11 +18,11 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode, allowedRoles?: UserR
   if (loading) return <div className="h-screen flex items-center justify-center">Loading...</div>;
   
   if (!user) {
-    return <Navigate to="/login" />;
+    return <ReactRouterDOM.Navigate to="/login" />;
   }
 
   if (allowedRoles && userProfile && !allowedRoles.includes(userProfile.role)) {
-    return <Navigate to="/dashboard" />;
+    return <ReactRouterDOM.Navigate to="/dashboard" />;
   }
 
   return <>{children}</>;
@@ -30,14 +31,14 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode, allowedRoles?: UserR
 const App: React.FC = () => {
   return (
     <AuthProvider>
-      <HashRouter>
+      <ReactRouterDOM.HashRouter>
         <Layout>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
+          <ReactRouterDOM.Routes>
+            <ReactRouterDOM.Route path="/" element={<Home />} />
+            <ReactRouterDOM.Route path="/login" element={<Login />} />
+            <ReactRouterDOM.Route path="/register" element={<Register />} />
             
-            <Route 
+            <ReactRouterDOM.Route 
               path="/dashboard" 
               element={
                 <ProtectedRoute>
@@ -46,7 +47,7 @@ const App: React.FC = () => {
               } 
             />
             
-            <Route 
+            <ReactRouterDOM.Route 
               path="/complaint/:id" 
               element={
                 <ProtectedRoute>
@@ -55,7 +56,7 @@ const App: React.FC = () => {
               } 
             />
             
-            <Route 
+            <ReactRouterDOM.Route 
               path="/admin" 
               element={
                 <ProtectedRoute allowedRoles={[UserRole.ADMIN]}>
@@ -64,10 +65,10 @@ const App: React.FC = () => {
               } 
             />
 
-            <Route path="*" element={<Navigate to="/" />} />
-          </Routes>
+            <ReactRouterDOM.Route path="*" element={<ReactRouterDOM.Navigate to="/" />} />
+          </ReactRouterDOM.Routes>
         </Layout>
-      </HashRouter>
+      </ReactRouterDOM.HashRouter>
     </AuthProvider>
   );
 };

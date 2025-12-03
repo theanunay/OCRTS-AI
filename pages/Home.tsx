@@ -1,13 +1,14 @@
+
 import React, { useEffect, useState } from 'react';
 import { collection, query, getDocs } from 'firebase/firestore';
 import { db } from '../firebase';
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts';
 import { Activity, CheckCircle, Clock, FileText, Shield, AlertTriangle } from 'lucide-react';
 import { ComplaintStatus } from '../types';
-import { useNavigate } from 'react-router-dom';
+import * as ReactRouterDOM from 'react-router-dom';
 
 export const Home: React.FC = () => {
-  const navigate = useNavigate();
+  const navigate = ReactRouterDOM.useNavigate();
   const [stats, setStats] = useState({
     total: 0,
     pending: 0,

@@ -1,8 +1,9 @@
+
 import React, { useState } from 'react';
-import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
+import * as firebaseAuth from 'firebase/auth';
 import { auth, db } from '../firebase';
 import { doc, setDoc } from 'firebase/firestore';
-import { useNavigate, Link } from 'react-router-dom';
+import * as ReactRouterDOM from 'react-router-dom';
 import { UserRole } from '../types';
 
 export const Register: React.FC = () => {
@@ -11,17 +12,17 @@ export const Register: React.FC = () => {
   const [displayName, setDisplayName] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const navigate = useNavigate();
+  const navigate = ReactRouterDOM.useNavigate();
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
     setLoading(true);
     try {
-      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      const userCredential = await firebaseAuth.createUserWithEmailAndPassword(auth, email, password);
       const user = userCredential.user;
 
-      await updateProfile(user, { displayName });
+      await firebaseAuth.updateProfile(user, { displayName });
 
       // Default role is ALWAYS Citizen for public registration
       await setDoc(doc(db, 'users', user.uid), {
@@ -47,7 +48,7 @@ export const Register: React.FC = () => {
             Create your account
           </h2>
           <p className="mt-2 text-center text-sm text-gray-600">
-            Or <Link to="/login" className="font-medium text-indigo-600 hover:text-indigo-500">sign in to existing account</Link>
+            Or <ReactRouterDOM.Link to="/login" className="font-medium text-indigo-600 hover:text-indigo-500">sign in to existing account</ReactRouterDOM.Link>
           </p>
         </div>
         

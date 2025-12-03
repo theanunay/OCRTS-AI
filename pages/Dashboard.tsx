@@ -1,9 +1,10 @@
+
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { UserRole, Complaint, ComplaintStatus } from '../types';
 import { collection, query, where, onSnapshot, addDoc, serverTimestamp, orderBy } from 'firebase/firestore';
 import { db } from '../firebase';
-import { Link } from 'react-router-dom';
+import * as ReactRouterDOM from 'react-router-dom';
 import { Plus, Search, FileText } from 'lucide-react';
 
 export const Dashboard: React.FC = () => {
@@ -81,7 +82,8 @@ export const Dashboard: React.FC = () => {
           {
             status: ComplaintStatus.PENDING,
             notes: 'Complaint filed by citizen.',
-            updatedAt: serverTimestamp(),
+            // FIX: serverTimestamp() is not supported inside arrays. Using new Date() instead.
+            updatedAt: new Date(),
             updatedBy: user.displayName || user.email,
           }
         ]
@@ -194,7 +196,7 @@ export const Dashboard: React.FC = () => {
           <ul className="divide-y divide-gray-200">
             {filteredComplaints.map((complaint) => (
               <li key={complaint.id}>
-                <Link to={`/complaint/${complaint.id}`} className="block hover:bg-gray-50">
+                <ReactRouterDOM.Link to={`/complaint/${complaint.id}`} className="block hover:bg-gray-50">
                   <div className="px-4 py-4 sm:px-6">
                     <div className="flex items-center justify-between">
                       <p className="text-sm font-medium text-indigo-600 truncate">{complaint.title}</p>
@@ -218,7 +220,7 @@ export const Dashboard: React.FC = () => {
                       </div>
                     </div>
                   </div>
-                </Link>
+                </ReactRouterDOM.Link>
               </li>
             ))}
           </ul>

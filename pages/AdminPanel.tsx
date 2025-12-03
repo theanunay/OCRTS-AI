@@ -1,10 +1,8 @@
 
-
 import React, { useEffect, useState } from 'react';
 import { collection, getDocs, doc, updateDoc, deleteDoc, setDoc } from 'firebase/firestore';
-// FIX: Switched to a namespace import for `firebase/app` to resolve module export errors.
-import * as firebaseApp from 'firebase/app';
-import { getAuth, createUserWithEmailAndPassword, signOut } from 'firebase/auth';
+import { initializeApp, deleteApp } from 'firebase/app';
+import * as firebaseAuth from 'firebase/auth';
 import { db, firebaseConfig } from '../firebase';
 import { UserProfile, UserRole } from '../types';
 import { useAuth } from '../context/AuthContext';
@@ -84,12 +82,11 @@ export const AdminPanel: React.FC = () => {
     setCreateSuccess('');
 
     const appName = `SecondaryApp-${Date.now()}`;
-    // FIX: Replaced direct `initializeApp` call with a call on the namespace import.
-    const secondaryApp = firebaseApp.initializeApp(firebaseConfig, appName);
-    const secondaryAuth = getAuth(secondaryApp);
+    const secondaryApp = initializeApp(firebaseConfig, appName);
+    const secondaryAuth = firebaseAuth.getAuth(secondaryApp);
 
     try {
-        const userCredential = await createUserWithEmailAndPassword(secondaryAuth, newUserEmail, newUserPassword);
+        const userCredential = await firebaseAuth.createUserWithEmailAndPassword(secondaryAuth, newUserEmail, newUserPassword);
         const newUser = userCredential.user;
 
         await setDoc(doc(db, 'users', newUser.uid), {
@@ -99,7 +96,7 @@ export const AdminPanel: React.FC = () => {
             role: newUserRole
         });
 
-        await signOut(secondaryAuth);
+        await firebaseAuth.signOut(secondaryAuth);
         
         setCreateSuccess(`User ${newUserName} created successfully with role ${newUserRole.toUpperCase()}.`);
         setNewUserName('');
@@ -110,8 +107,7 @@ export const AdminPanel: React.FC = () => {
     } catch (error: any) {
         setCreateError(`An unexpected error occurred: ${error.message}`);
     } finally {
-        // FIX: Replaced direct `deleteApp` call with a call on the namespace import.
-        try { await firebaseApp.deleteApp(secondaryApp); } catch(e) { console.log("Cleanup error", e); }
+        try { await deleteApp(secondaryApp); } catch(e) { console.log("Cleanup error", e); }
         setCreatingUser(false);
     }
   };

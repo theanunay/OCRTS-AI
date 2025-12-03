@@ -1,13 +1,14 @@
+
 import React from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import * as ReactRouterDOM from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { UserRole } from '../types';
 import { Shield, LayoutDashboard, FileText, LogOut, Users, Menu, X, PlusCircle, Mail, Phone } from 'lucide-react';
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user, userProfile, logout } = useAuth();
-  const navigate = useNavigate();
-  const location = useLocation();
+  const navigate = ReactRouterDOM.useNavigate();
+  const location = ReactRouterDOM.useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
 
   const handleLogout = async () => {
@@ -30,14 +31,14 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             
             <div className="hidden md:block">
               <div className="ml-10 flex items-baseline space-x-4">
-                <Link to="/" className={`px-3 py-2 rounded-md text-sm font-medium ${isActive('/')}`}>Home</Link>
+                <ReactRouterDOM.Link to="/" className={`px-3 py-2 rounded-md text-sm font-medium ${isActive('/')}`}>Home</ReactRouterDOM.Link>
                 
                 {user ? (
                   <>
                     {userProfile && <span className="px-3 py-2 text-sm font-medium text-indigo-300">Welcome, {userProfile.displayName}</span>}
-                    <Link to="/dashboard" className={`px-3 py-2 rounded-md text-sm font-medium ${isActive('/dashboard')}`}>Dashboard</Link>
+                    <ReactRouterDOM.Link to="/dashboard" className={`px-3 py-2 rounded-md text-sm font-medium ${isActive('/dashboard')}`}>Dashboard</ReactRouterDOM.Link>
                     {userProfile?.role === UserRole.ADMIN && (
-                      <Link to="/admin" className={`px-3 py-2 rounded-md text-sm font-medium ${isActive('/admin')}`}>Admin Panel</Link>
+                      <ReactRouterDOM.Link to="/admin" className={`px-3 py-2 rounded-md text-sm font-medium ${isActive('/admin')}`}>Admin Panel</ReactRouterDOM.Link>
                     )}
                     <button onClick={handleLogout} className="px-3 py-2 rounded-md text-sm font-medium text-red-200 hover:bg-red-700 hover:text-white flex items-center">
                       <LogOut className="w-4 h-4 mr-1" /> Logout
@@ -45,8 +46,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                   </>
                 ) : (
                   <>
-                    <Link to="/login" className={`px-3 py-2 rounded-md text-sm font-medium ${isActive('/login')}`}>Login</Link>
-                    <Link to="/register" className="bg-indigo-500 hover:bg-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Register</Link>
+                    <ReactRouterDOM.Link to="/login" className={`px-3 py-2 rounded-md text-sm font-medium ${isActive('/login')}`}>Login</ReactRouterDOM.Link>
+                    <ReactRouterDOM.Link to="/register" className="bg-indigo-500 hover:bg-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Register</ReactRouterDOM.Link>
                   </>
                 )}
               </div>
@@ -67,19 +68,19 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         {isMobileMenuOpen && (
           <div className="md:hidden">
             <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-              <Link to="/" onClick={() => setIsMobileMenuOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-indigo-700">Home</Link>
+              <ReactRouterDOM.Link to="/" onClick={() => setIsMobileMenuOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-indigo-700">Home</ReactRouterDOM.Link>
               {user ? (
                 <>
-                  <Link to="/dashboard" onClick={() => setIsMobileMenuOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-indigo-700">Dashboard</Link>
+                  <ReactRouterDOM.Link to="/dashboard" onClick={() => setIsMobileMenuOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-indigo-700">Dashboard</ReactRouterDOM.Link>
                   {userProfile?.role === UserRole.ADMIN && (
-                     <Link to="/admin" onClick={() => setIsMobileMenuOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-indigo-700">Admin Panel</Link>
+                     <ReactRouterDOM.Link to="/admin" onClick={() => setIsMobileMenuOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-indigo-700">Admin Panel</ReactRouterDOM.Link>
                   )}
                   <button onClick={() => { handleLogout(); setIsMobileMenuOpen(false); }} className="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-red-200 hover:bg-red-700">Logout</button>
                 </>
               ) : (
                 <>
-                  <Link to="/login" onClick={() => setIsMobileMenuOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-indigo-700">Login</Link>
-                  <Link to="/register" onClick={() => setIsMobileMenuOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium text-indigo-200 hover:bg-indigo-700">Register</Link>
+                  <ReactRouterDOM.Link to="/login" onClick={() => setIsMobileMenuOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-indigo-700">Login</ReactRouterDOM.Link>
+                  <ReactRouterDOM.Link to="/register" onClick={() => setIsMobileMenuOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium text-indigo-200 hover:bg-indigo-700">Register</ReactRouterDOM.Link>
                 </>
               )}
             </div>
@@ -109,9 +110,9 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 <div>
                     <h3 className="text-sm font-semibold tracking-wider uppercase">Quick Links</h3>
                     <ul className="mt-4 space-y-2">
-                        <li><Link to="/" className="text-base text-gray-300 hover:text-white">Home</Link></li>
-                        <li><Link to="/login" className="text-base text-gray-300 hover:text-white">File a Complaint</Link></li>
-                        <li><Link to="/dashboard" className="text-base text-gray-300 hover:text-white">My Dashboard</Link></li>
+                        <li><ReactRouterDOM.Link to="/" className="text-base text-gray-300 hover:text-white">Home</ReactRouterDOM.Link></li>
+                        <li><ReactRouterDOM.Link to="/login" className="text-base text-gray-300 hover:text-white">File a Complaint</ReactRouterDOM.Link></li>
+                        <li><ReactRouterDOM.Link to="/dashboard" className="text-base text-gray-300 hover:text-white">My Dashboard</ReactRouterDOM.Link></li>
                     </ul>
                 </div>
                 
